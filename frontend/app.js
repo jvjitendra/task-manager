@@ -423,13 +423,38 @@ const PROFILE = {
   beyond:"Travel · Exploring new places · Music · Adventure · Cooking · Bikes"
 };
 
+function openResumeModal(){
+  let m=document.getElementById("tfResumeModal");
+  if(!m){
+    m=document.createElement("div");
+    m.id="tfResumeModal";
+    m.style.cssText="position:fixed;inset:0;z-index:120;display:flex;flex-direction:column;background:rgba(6,5,14,0.94);backdrop-filter:blur(20px);color:#f8fafc;";
+    m.innerHTML=`
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 20px;border-bottom:1px solid rgba(255,255,255,0.1);">
+        <span style="font-weight:600;font-size:14px;">Jitendra Kumar Verma — Resume.pdf</span>
+        <div style="display:flex;gap:10px;align-items:center;">
+          <a href="./Jitendra_Kumar_Verma_Resume.pdf" download="Jitendra_Kumar_Verma_Resume.pdf" style="padding:6px 12px;border-radius:8px;background:var(--accent);color:#0b0a10;font-weight:600;font-size:12px;text-decoration:none;">⬇ Download PDF</a>
+          <button id="tfResumeCloseBtn" style="background:none;border:none;color:#cbd5e1;font-size:22px;cursor:pointer;">×</button>
+        </div>
+      </div>
+      <iframe src="./Jitendra_Kumar_Verma_Resume.pdf" style="flex:1;width:100%;border:none;background:#1e1b2e;" title="Resume Preview"></iframe>
+    `;
+    document.body.appendChild(m);
+    document.getElementById("tfResumeCloseBtn").onclick=()=>{m.style.display="none";};
+  }else{
+    m.style.display="flex";
+  }
+}
+
 function profileView(){
   return `<div class="page page-enter profile-page">
     <section class="profile-hero surface">
-      <div class="profile-identity"><div class="profile-big-avatar">JV<div class="avatar-pulse"></div></div><div><span class="section-kicker"><i></i> THE MIND BEHIND TASKFLOW</span><h1>${PROFILE.name}</h1><p>${PROFILE.role}<br>${PROFILE.location}</p><div class="profile-links"><a href="https://jitendra-kumar-verma-portfolio.vercel.app" target="_blank" rel="noreferrer" style="border-color:color-mix(in srgb, var(--accent) 50%, transparent);background:color-mix(in srgb, var(--accent) 12%, transparent);color:#fff;">Portfolio ${ICONS.external}</a><a href="https://github.com/jvjitendra" target="_blank" rel="noreferrer">GitHub ${ICONS.external}</a><a href="https://www.linkedin.com/in/jvjitendra/" target="_blank" rel="noreferrer">LinkedIn ${ICONS.external}</a><a href="https://www.instagram.com/jv_jitendra/" target="_blank" rel="noreferrer">Instagram ${ICONS.external}</a><button id="profileProjects">View projects ${ICONS.arrow}</button></div></div></div>
+      <div class="profile-identity"><div class="profile-big-avatar">JV<div class="avatar-pulse"></div></div><div><span class="section-kicker"><i></i> THE MIND BEHIND TASKFLOW</span><h1>${PROFILE.name}</h1><p>${PROFILE.role}<br>${PROFILE.location}</p><div class="profile-links"><a href="./Jitendra_Kumar_Verma_Resume.pdf" onclick="event.preventDefault();openResumeModal();" style="border-color:color-mix(in srgb, var(--accent) 50%, transparent);background:color-mix(in srgb, var(--accent) 12%, transparent);color:#fff;">📄 View Resume</a><a href="https://jitendra-kumar-verma-portfolio.vercel.app" target="_blank" rel="noreferrer" style="border-color:color-mix(in srgb, var(--accent) 50%, transparent);background:color-mix(in srgb, var(--accent) 12%, transparent);color:#fff;">Portfolio ${ICONS.external}</a><a href="https://github.com/jvjitendra" target="_blank" rel="noreferrer">GitHub ${ICONS.external}</a><a href="https://www.linkedin.com/in/jvjitendra/" target="_blank" rel="noreferrer">LinkedIn ${ICONS.external}</a><a href="https://www.instagram.com/jv_jitendra/" target="_blank" rel="noreferrer">Instagram ${ICONS.external}</a><button id="profileProjects">View projects ${ICONS.arrow}</button></div></div></div>
       <div class="profile-intro"><p>${PROFILE.intro}</p><p>${PROFILE.story}</p></div>
       <div class="profile-metrics"><div><strong>7.32</strong><span>Graduation CGPA</span></div><div><strong>71.81%</strong><span>Diploma</span></div><div><strong>8.20</strong><span>Class X CGPA</span></div><div><strong>${PROFILE.projects.length}</strong><span>Featured builds</span><small>Many more projects</small></div></div>
     </section>
+
+    <section class="surface detail-section"><div class="section-title"><span class="section-kicker">WORK EXPERIENCE</span><h2>Industry experience.</h2></div><div class="detail-card featured"><div class="detail-icon">${ICONS.calendar}</div><div><h3>Full-Stack Developer — <a href="https://www.marvedge.com/" target="_blank" rel="noreferrer" style="color:var(--accent);text-decoration:underline;">Marvedge</a></h3><span>Current</span><p>Working as a Full-Stack Developer at Marvedge, contributing to the development and continuous improvement of modern web applications and product experiences.</p></div></div></section>
 
     <div class="profile-grid">
       <section class="surface detail-section"><div class="section-title"><span class="section-kicker">EDUCATION</span><h2>Engineering foundation.</h2></div><div class="detail-card featured"><div class="detail-icon">${ICONS.calendar}</div><div><h3>${PROFILE.education.title}</h3><span>${PROFILE.education.meta}</span><p>${PROFILE.education.detail}</p><div class="education-extra">${PROFILE.education.extras.map(x=>`<span>${x}</span>`).join("")}</div></div></div></section>
